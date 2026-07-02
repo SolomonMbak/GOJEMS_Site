@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="GOJEMS provides website development, custom web apps, ERP automation, Odoo solutions, school portals, CRM systems, and Microsoft 365 administration." />
+
+  <title>GOJEMS - Limitless Possibilities</title>
+
+  <link rel="icon" type="image/png" href="assets/images/GOJEMS_Digital_Frontiers_Ltd_-_Logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- AOS Animation CDN -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0B5FFF;
+      --primary-dark: #073EA8;
+      --secondary: #00C6FF;
+      --dark: #0F172A;
+      --muted: #64748B;
+      --light: #F8FAFC;
+      --white: #ffffff;
+      --border: rgba(15, 23, 42, 0.09);
+      --shadow: 0 24px 70px rgba(15, 23, 42, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .navbar {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .navbar-brand {
+      font-weight: 900;
+      font-size: 1.55rem;
+      color: var(--primary) !important;
+      letter-spacing: -0.04em;
+    }
+
+    .navbar-brand span {
+      color: var(--dark);
+    }
+
+    .nav-link {
+      font-weight: 600;
+      color: var(--dark);
+      margin-left: 14px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    .btn-primary-custom {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      border: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 14px 34px rgba(11, 95, 255, 0.28);
+      transition: all .25s ease;
+    }
+
+    .btn-primary-custom:hover {
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(11, 95, 255, 0.34);
+    }
+
+    .btn-outline-custom {
+      color: var(--primary);
+      border: 1px solid rgba(11, 95, 255, .25);
+      background: rgba(11, 95, 255, .06);
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: all .25s ease;
+    }
+
+    .btn-outline-custom:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .hero {
+      position: relative;
+      padding: 150px 0 90px;
+      background:
+        radial-gradient(circle at top left, rgba(0,198,255,.22), transparent 35%),
+        radial-gradient(circle at top right, rgba(11,95,255,.18), transparent 32%),
+        linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 95, 255, .09);
+      color: var(--primary);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.07em;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.8;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,.75);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      position: relative;
+    }
+
+    .dashboard {
+        background: var(--dark);
+        border-radius: 24px;
+        padding: 18px;
+        color: white;
+        position: relative;
+    }
+
+    .dash-top {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .dash-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.35);
+    }
+
+    .dash-panel {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 15px;
+    }
+
+    .dash-panel h5 {
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .dash-panel p {
+      color: rgba(255,255,255,.68);
+      margin: 8px 0 0;
+      font-size: .92rem;
+    }
+
+    .floating-card {
+        position: absolute;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 10px 14px;
+        box-shadow: 0 18px 50px rgba(15, 23, 42, .17);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: .92rem;
+        color: var(--dark);
+    }
+
+    .floating-card i {
+      color: var(--primary);
+    }
+
+    .float-1 {
+      top: 60px;
+      right: -18px;
+    }
+
+    .float-2 {
+      bottom: 70px;
+      left: -24px;
+    }
+
+    .section-padding {
+      padding: 95px 0;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin: 0 auto 50px;
+      text-align: center;
+    }
+
+    .section-title .label {
+      color: var(--primary);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .82rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .stats {
+      margin-top: -45px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .stats-box {
+      background: white;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 18px;
+    }
+
+    .stat-item h3 {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 2.4rem;
+      margin-bottom: 4px;
+      letter-spacing: -0.05em;
+    }
+
+    .stat-item p {
+      color: var(--muted);
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .service-card,
+    .solution-card,
+    .process-card,
+    .value-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px;
+      height: 100%;
+      transition: all .25s ease;
+      box-shadow: 0 14px 42px rgba(15,23,42,.06);
+    }
+
+    .service-card:hover,
+    .solution-card:hover,
+    .process-card:hover,
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: rgba(11, 95, 255, .25);
+    }
+
+    .icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(11,95,255,.13), rgba(0,198,255,.17));
+      color: var(--primary);
+      font-size: 1.55rem;
+      margin-bottom: 22px;
+    }
+    
+.blue-section .solution-card .icon-box {
+    color: #ffffff !important;
+}
+
+.blue-section .solution-card .icon-box i {
+    color: #ffffff !important;
+}
+
+    .service-card h4,
+    .solution-card h4,
+    .process-card h4,
+    .value-card h4 {
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      margin-bottom: 12px;
+    }
+
+    .service-card p,
+    .solution-card p,
+    .process-card p,
+    .value-card p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+
+    .blue-section {
+      background:
+        radial-gradient(circle at top left, rgba(0,198,255,.22), transparent 35%),
+        linear-gradient(135deg, #073EA8 0%, #0B5FFF 55%, #00AEEF 100%);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blue-section .section-title .label,
+    .blue-section .section-title p {
+      color: rgba(255,255,255,.78);
+    }
+
+    .blue-section .solution-card {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.18);
+      backdrop-filter: blur(16px);
+      color: white;
+    }
+
+    .blue-section .solution-card p {
+      color: rgba(255,255,255,.75);
+    }
+
+    .about-box {
+      background: var(--light);
+      border-radius: 34px;
+      padding: 45px;
+      border: 1px solid var(--border);
+    }
+
+    .about-box h2 {
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 18px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .mission-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      height: 100%;
+      box-shadow: 0 14px 42px rgba(15,23,42,.06);
+    }
+
+    .mission-card h4 {
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .mission-card p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+
+    .process-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .contact-box {
+      background: var(--dark);
+      border-radius: 34px;
+      padding: 52px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(0,198,255,.18);
+      right: -90px;
+      top: -80px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-box p {
+      color: rgba(255,255,255,.74);
+      line-height: 1.8;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-detail {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-detail i {
+      color: var(--secondary);
+      font-size: 1.35rem;
+    }
+
+    .contact-detail strong {
+      display: block;
+      color: white;
+    }
+
+    .contact-detail span {
+      color: rgba(255,255,255,.7);
+    }
+    
+    /* CLIENTS SECTION */
+    
+    .client-card{
+        background:#ffffff;
+        border:1px solid rgba(15,23,42,.08);
+        border-radius:24px;
+        padding:25px;
+        height:100%;
+        text-align:center;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        transition:all .3s ease;
+        box-shadow:0 10px 30px rgba(0,0,0,.05);
+    }
+    
+    .client-card:hover{
+        transform:translateY(-8px);
+        box-shadow:0 20px 50px rgba(0,0,0,.10);
+    }
+    
+    .client-logo{
+        width:100%;
+        height:90px;
+        object-fit:contain;
+        object-position:center;
+        margin-bottom:15px;
+    }
+    
+    .client-name{
+        font-weight:700;
+        color:var(--dark);
+        margin-bottom:5px;
+    }
+    
+    .client-url{
+        font-size:.85rem;
+        color:var(--muted);
+    }
+        
+    .clients-grid{
+        display:grid;
+        grid-template-columns:repeat(5,1fr);
+        gap:24px;
+    }
+    
+    @media(max-width:1200px){
+        .clients-grid{
+            grid-template-columns:repeat(4,1fr);
+        }
+    }
+    
+    @media(max-width:992px){
+        .clients-grid{
+            grid-template-columns:repeat(3,1fr);
+        }
+    }
+    
+    @media(max-width:768px){
+        .clients-grid{
+            grid-template-columns:repeat(2,1fr);
+        }
+    }
+    
+    @media(max-width:576px){
+        .clients-grid{
+            grid-template-columns:1fr;
+        }
+    }
+
+    footer {
+      background: #07111F;
+      color: rgba(255,255,255,.72);
+      padding: 34px 0;
+      text-align: center;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 991px) {
+      .hero {
+        padding-top: 125px;
+      }
+
+      .floating-card {
+        display: none;
+      }
+
+      .contact-box,
+      .about-box {
+        padding: 32px;
+      }
+    }
+    
+    .float-1{
+    top:60px;
+    right:-20px;
+}
+
+.float-2{
+    bottom:40px;
+    right:-20px;
+}
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+            <img src="assets/images/GOJEMS_Digital_Frontiers_Ltd_Logo.png"
+                 alt="GOJEMS Logo"
+                 style="height:50px;width:auto;">
+            <span style="font-weight:900;color:#0F172A;">GOJEMS</span>
+        </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#top">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#solutions">Solutions</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+          <a class="btn-primary-custom" href="#contact">Start a Project</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="hero-badge">
+          <i class="fa-solid fa-bolt"></i>
+          Limitless Possibilities
+        </div>
+
+        <h1>Helping organizations <span>work smarter through technology.</span></h1>
+
+        <p>
+          GOJEMS builds websites, web applications, ERP systems, school portals, CRM platforms,
+          Microsoft 365 environments, and automation tools that help businesses work smarter,
+          faster, and better.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#contact" class="btn-primary-custom">Start My Project</a>
+          <a href="#services" class="btn-outline-custom">View Services</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="hero-card">
+
+<div class="dashboard">
+
+    <div class="dash-top">
+        <span class="dash-dot"></span>
+        <span class="dash-dot"></span>
+        <span class="dash-dot"></span>
+    </div>
+
+    <div class="dash-panel">
+        <h5>
+            <i class="fa-solid fa-building me-2"></i>
+            Enterprise Solutions
+        </h5>
+
+        <p>
+            ERP systems, CRM platforms, portals, payment systems,
+            and custom business applications.
+        </p>
+    </div>
+
+    <div class="dash-panel">
+        <h5>
+            <i class="fa-solid fa-graduation-cap me-2"></i>
+            Education Technology
+        </h5>
+
+        <p>
+            Learning management systems, school portals,
+            online examinations, and academic platforms.
+        </p>
+    </div>
+
+    <div class="dash-panel">
+        <h5>
+            <i class="fa-solid fa-cloud me-2"></i>
+            Cloud & Collaboration
+        </h5>
+
+        <p>
+            Microsoft 365, Google Workspace, Nextcloud,
+            email systems, and digital workplace solutions.
+        </p>
+    </div>
+
+    <div class="dash-panel">
+        <h5>
+            <i class="fa-solid fa-shield-halved me-2"></i>
+            Security & Compliance
+        </h5>
+
+        <p>
+            Secure deployments, access controls,
+            data protection, backups, and compliance support.
+        </p>
+    </div>
+
+</div>
+
+
+<div class="floating-card float-1">
+    <i class="fa-solid fa-award"></i>
+    Certified Professionals
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-box">
+      <div class="row g-3">
+
+        <div class="col-6 col-lg-3">
+          <div class="stat-item">
+            <h3>Web</h3>
+            <p>Applications</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="stat-item">
+            <h3>ERP</h3>
+            <p>Automation</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="stat-item">
+            <h3>Cloud</h3>
+            <p>Platforms</p>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <div class="stat-item">
+            <h3>Digital</h3>
+            <p>Transformation</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding" id="services">
+  <div class="container">
+
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Our Services</span>
+      <h2>Technology services built around real business needs.</h2>
+        <p>
+        We design and implement websites, business systems, ERP solutions,
+        learning platforms, cloud services, and automation tools that help
+        organizations improve efficiency, streamline operations, and deliver
+        better services.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Website Development -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="service-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-code"></i>
+          </div>
+
+          <h4>Website & Web Application Development</h4>
+
+          <p>
+            We design and develop modern websites, portals, and custom web
+            applications that help organizations improve service delivery,
+            streamline operations, and strengthen their online presence.
+          </p>
+        </div>
+      </div>
+
+      <!-- ERP -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-sitemap"></i>
+          </div>
+
+          <h4>Business Process Automation & ERP Solutions</h4>
+
+          <p>
+            We implement and customize ERP platforms such as Odoo to automate
+            finance, inventory, procurement, human resources, customer management,
+            and other critical business processes.
+          </p>
+        </div>
+      </div>
+
+      <!-- M365 -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card">
+          <div class="icon-box">
+            <i class="fa-brands fa-microsoft"></i>
+          </div>
+
+          <h4>Microsoft 365 Administration & Cloud Services</h4>
+
+          <p>
+            From Exchange and Teams to SharePoint and security management,
+            we help organizations deploy, manage, secure, and optimize
+            their Microsoft 365 environments.
+          </p>
+        </div>
+      </div>
+
+      <!-- Training -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="service-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-chalkboard-user"></i>
+          </div>
+
+          <h4>Technical Training & Capacity Building</h4>
+
+          <p>
+            We deliver practical training programmes in Microsoft 365,
+            web technologies, digital skills, ERP systems, learning platforms,
+            and other technology solutions that improve workforce productivity.
+          </p>
+        </div>
+      </div>
+
+      <!-- Digital Transformation -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-arrows-spin"></i>
+          </div>
+
+          <h4>Digital Transformation & Systems Integration</h4>
+
+          <p>
+            We help organizations transition from manual processes to
+            integrated digital ecosystems by connecting systems, data,
+            workflows, and operational processes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Consulting -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+
+          <h4>IT Consulting & Technical Support</h4>
+
+          <p>
+            We provide expert guidance, system reviews, troubleshooting,
+            implementation support, and technology advisory services to help
+            organizations make informed technology decisions.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Why Choose GOJEMS</span>
+
+      <h2>Technology solutions backed by practical experience.</h2>
+
+      <p>
+        We focus on delivering solutions that are reliable, maintainable,
+        and aligned with the way organizations actually operate.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="value-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+
+          <h4>Practical Solutions</h4>
+
+          <p>
+            We build systems that solve real operational challenges,
+            not just software that looks impressive.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="value-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <h4>Reliable & Secure</h4>
+
+          <p>
+            Security, stability, and long-term maintainability are
+            considered from the start of every project.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="value-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <h4>Client-Focused Approach</h4>
+
+          <p>
+            Every solution is tailored to the needs, workflows,
+            and objectives of the organization.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="value-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-arrows-spin"></i>
+          </div>
+
+          <h4>Digital Transformation Expertise</h4>
+
+          <p>
+            We help organizations transition from manual processes
+            to efficient digital systems.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="value-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+
+          <h4>Ongoing Support</h4>
+
+          <p>
+            Our engagement does not end at deployment.
+            We remain available to support and improve solutions.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="value-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+
+          <h4>Scalable Systems</h4>
+
+          <p>
+            Solutions are designed to accommodate future growth,
+            expansion, and evolving organizational needs.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section-padding bg-light">
+  <div class="container">
+
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Professional Credentials</span>
+
+      <h2>Industry-recognized certifications and expertise.</h2>
+
+      <p>
+        Our team includes professionals with certifications and training from
+        globally recognized technology and compliance organizations, enabling us
+        to deliver solutions that align with industry standards and best practices.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3">
+        <div class="client-card">
+          <i class="fa-brands fa-microsoft fa-3x mb-3"></i>
+          <div class="client-name">Microsoft</div>
+          <div class="client-url">Cloud & Productivity Technologies</div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="client-card">
+          <i class="fa-brands fa-google fa-3x mb-3"></i>
+          <div class="client-name">Google</div>
+          <div class="client-url">Digital & Cloud Technologies</div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="client-card">
+          <i class="fa-solid fa-shield-halved fa-3x mb-3"></i>
+          <div class="client-name">NDPC</div>
+          <div class="client-url">Data Protection & Privacy</div>
+        </div>
+      </div>
+    
+    <div class="col-md-6 col-lg-3">
+      <div class="client-card">
+    
+        <i class="fa-solid fa-award fa-3x mb-3"></i>
+    
+        <div class="client-name">
+          Additional Credentials
+        </div>
+    
+        <div class="client-url">
+          Including numerous other certifications, licences,
+          professional memberships, and industry-recognized credentials.
+        </div>
+    
+      </div>
+    </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section-padding blue-section" id="solutions">
+  <div class="container">
+
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Solutions We Build</span>
+
+      <h2>Technology solutions designed around your organization.</h2>
+
+      <p>
+        From educational institutions and businesses to government agencies
+        and non-profit organizations, we design and deploy digital solutions
+        that improve efficiency, accountability, collaboration, and service delivery.
+      </p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- School Management -->
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in">
+        <div class="solution-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-school"></i>
+          </div>
+
+          <h4>School Management Systems</h4>
+
+          <p>
+            Admissions, attendance, examinations, billing, results,
+            transcripts, hostels, alumni, and academic administration.
+          </p>
+        </div>
+      </div>
+
+      <!-- CRM -->
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+        <div class="solution-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <h4>CRM Systems</h4>
+
+          <p>
+            Customer relationship management platforms for sales,
+            lead tracking, support, communication, and reporting.
+          </p>
+        </div>
+      </div>
+
+      <!-- ERP -->
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="solution-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-building"></i>
+          </div>
+
+          <h4>ERP Solutions</h4>
+
+          <p>
+            Enterprise systems covering finance, procurement,
+            inventory, HR, operations, and business intelligence.
+          </p>
+        </div>
+      </div>
+
+      <!-- LMS -->
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
+        <div class="solution-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+
+          <h4>Learning Management Systems</h4>
+
+          <p>
+            E-learning platforms for course delivery,
+            assessments, certificates, virtual classrooms,
+            and learner management.
+          </p>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in">
+        <div class="solution-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-credit-card"></i>
+          </div>
+
+          <h4>Payment & Billing Portals</h4>
+
+          <p>
+            Secure online payment systems with invoicing,
+            receipts, reconciliation, and transaction tracking.
+          </p>
+        </div>
+      </div>
+
+      <!-- Inventory -->
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+        <div class="solution-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+
+          <h4>Inventory & Warehouse Systems</h4>
+
+          <p>
+            Inventory tracking, stock control, warehouse management,
+            procurement, and asset accountability.
+          </p>
+        </div>
+      </div>
+
+      <!-- HR -->
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="solution-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+
+          <h4>HR & Payroll Systems</h4>
+
+          <p>
+            Employee records, leave management, payroll,
+            performance monitoring, and workforce administration.
+          </p>
+        </div>
+      </div>
+
+      <!-- DMS -->
+      <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
+        <div class="solution-card">
+          <div class="icon-box">
+            <i class="fa-solid fa-folder-open"></i>
+          </div>
+
+          <h4>Document Management Systems</h4>
+
+          <p>
+            Secure document storage, sharing, version control,
+            approvals, collaboration, and records management.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section-padding" id="about">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="about-box">
+          <span class="section-title text-start d-block mb-0">
+            <span class="label">About GOJEMS</span>
+          </span>
+
+          <h2>We do not just build systems. We solve operational problems.</h2>
+
+          <p>
+            GOJEMS is a forward-thinking technology solutions provider helping businesses,
+            institutions, and organizations embrace digital transformation at different levels.
+          </p>
+
+          <p>
+            Our core expertise includes Odoo automation and ERP development, website and web app
+            development, WordPress solutions, Microsoft 365 administration, portals, CRMs,
+            and custom workflow systems.
+          </p>
+
+          <a href="#contact" class="btn-primary-custom mt-2 d-inline-block">Work With Us</a>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="row g-4">
+          <div class="col-12">
+            <div class="mission-card">
+              <h4><i class="fa-solid fa-bullseye me-2"></i> Mission</h4>
+              <p>
+                To empower businesses with smart, tailored digital solutions that automate processes,
+                enhance productivity, and drive sustainable growth.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="mission-card">
+              <h4><i class="fa-solid fa-eye me-2"></i> Vision</h4>
+              <p>
+                To become Africa’s trusted name in digital transformation — delivering innovative
+                technology that enables organizations to work smarter, faster, and better.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="mission-card">
+              <h4><i class="fa-solid fa-gem me-2"></i> What We Stand For</h4>
+              <p>
+                Practical solutions, secure systems, clean implementation, scalable architecture,
+                and long-term support.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Our Process</span>
+      <h2>A simple process that keeps projects clear.</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up">
+        <div class="process-card">
+          <div class="process-number">1</div>
+          <h4>Consultation</h4>
+          <p>We understand your business, current pain points, and what the system must achieve.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="process-card">
+          <div class="process-number">2</div>
+          <h4>Planning</h4>
+          <p>We define structure, features, roles, workflows, integrations, and implementation direction.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="process-card">
+          <div class="process-number">3</div>
+          <h4>Development</h4>
+          <p>We build the solution with clean interfaces, reliable logic, and practical usability.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="process-card">
+          <div class="process-number">4</div>
+          <h4>Deployment</h4>
+          <p>We test, launch, support, and help you improve after real users begin using the system.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section-padding bg-light" id="technologies">
+  <div class="container">
+
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Technologies</span>
+
+      <h2>Platforms & Technologies</h2>
+        
+        <p>
+        We work with trusted platforms, enterprise technologies, cloud services,
+        development frameworks, and infrastructure tools to deliver secure,
+        scalable, and future-ready solutions.
+        </p>
+    </div>
+
+    <div class="clients-grid">
+
+  <div class="client-card">
+    <i class="fab fa-php fa-3x mb-3"></i>
+    <div class="client-name">PHP</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fab fa-wordpress fa-3x mb-3"></i>
+    <div class="client-name">WordPress</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-diagram-project fa-3x mb-3"></i>
+    <div class="client-name">Odoo ERP</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-graduation-cap fa-3x mb-3"></i>
+    <div class="client-name">Moodle LMS</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fab fa-microsoft fa-3x mb-3"></i>
+    <div class="client-name">Microsoft 365</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-database fa-3x mb-3"></i>
+    <div class="client-name">MySQL</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fab fa-bootstrap fa-3x mb-3"></i>
+    <div class="client-name">Bootstrap</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-file-code fa-3x mb-3"></i>
+    <div class="client-name">TypeScript </div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-cloud fa-3x mb-3"></i>
+    <div class="client-name">Power Apps</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-brands fa-linux fa-3x mb-3"></i>
+    <div class="client-name">Linux</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-folder-open fa-3x mb-3"></i>
+    <div class="client-name">Nextcloud</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-credit-card fa-3x mb-3"></i>
+    <div class="client-name">Paystack</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fab fa-google fa-3x mb-3"></i>
+    <div class="client-name">Google Workspace</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-cloud-arrow-up fa-3x mb-3"></i>
+    <div class="client-name">Cloudflare</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-code-branch fa-3x mb-3"></i>
+    <div class="client-name">Git</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-terminal fa-3x mb-3"></i>
+    <div class="client-name">Composer</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-code fa-3x mb-3"></i>
+    <div class="client-name">VS Code</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-server fa-3x mb-3"></i>
+    <div class="client-name">Apache</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-network-wired fa-3x mb-3"></i>
+    <div class="client-name">Nginx</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-window-maximize fa-3x mb-3"></i>
+    <div class="client-name">cPanel</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-layer-group fa-3x mb-3"></i>
+    <div class="client-name">hPanel</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-brands fa-android fa-3x mb-3"></i>
+    <div class="client-name">Android</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-brands fa-google-play fa-3x mb-3"></i>
+    <div class="client-name">Flutter</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-mobile-screen-button fa-3x mb-3"></i>
+    <div class="client-name">Mobile Apps</div>
+  </div>
+
+  <div class="client-card">
+    <i class="fa-solid fa-plus fa-3x mb-3"></i>
+    <div class="client-name">And More</div>
+  </div>
+
+</div>
+
+  </div>
+</section>
+
+<section class="section-padding bg-light" id="clients">
+  <div class="container">
+
+    <div class="section-title" data-aos="fade-up">
+      <span class="label">Trusted By</span>
+
+      <h2>Organizations We Have Worked With</h2>
+
+      <p>
+        We have worked with businesses, educational institutions,
+        non-profit organizations, and growing enterprises across
+        different sectors.
+      </p>
+    </div>
+
+    <div class="clients-grid">
+
+      <a href="https://skilledscholars.com" target="_blank" class="client-card">
+        <div class="client-name">Skilled Scholars</div>
+        <div class="client-url">skilledscholars.com</div>
+      </a>
+
+      <a href="https://simpleinvoicely.com" target="_blank" class="client-card">
+        <div class="client-name">Simple Invoicely</div>
+        <div class="client-url">simpleinvoicely.com</div>
+      </a>
+
+      <a href="https://kasu.com.ng" target="_blank" class="client-card">
+        <div class="client-name">KASU LMS</div>
+        <div class="client-url">kasu.com.ng</div>
+      </a>
+
+      <a href="https://coogeetech.org" target="_blank" class="client-card">
+        <div class="client-name">Coogee Tech</div>
+        <div class="client-url">coogeetech.org</div>
+      </a>
+
+      <a href="https://customscode.co.uk" target="_blank" class="client-card">
+        <div class="client-name">Customs Code</div>
+        <div class="client-url">customscode.co.uk</div>
+      </a>
+
+      <a href="https://aaafreight.co.uk" target="_blank" class="client-card">
+        <div class="client-name">AAA Freight</div>
+        <div class="client-url">aaafreight.co.uk</div>
+      </a>
+
+      <a href="https://speakoutforchildren.org" target="_blank" class="client-card">
+        <div class="client-name">Speak Out For Children</div>
+        <div class="client-url">speakoutforchildren.org</div>
+      </a>
+
+      <a href="https://onebyoneresource.com" target="_blank" class="client-card">
+        <div class="client-name">One-By-One Resource</div>
+        <div class="client-url">onebyoneresource.com</div>
+      </a>
+
+      <a href="https://smarthealthanalytics.org" target="_blank" class="client-card">
+        <div class="client-name">Smart Health Analytics</div>
+        <div class="client-url">smarthealthanalytics.org</div>
+      </a>
+
+      <div class="client-card">
+        <div class="client-name">Many More</div>
+        <div class="client-url">
+          Additional organizations, institutions, and businesses
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section-padding">
+  <div class="container">
+
+    <div class="contact-box">
+
+      <div class="text-center">
+
+        <h2>Ready to Digitize Your Operations?</h2>
+
+        <p style="max-width:800px;margin:auto;">
+          Whether you need a website, ERP solution, learning platform,
+          CRM system, Microsoft 365 deployment, payment portal,
+          or a custom business application, GOJEMS can help.
+        </p>
+
+        <div class="mt-4">
+
+          <a href="#contact" class="btn-primary-custom me-2">
+            Start a Project
+          </a>
+
+          <a href="mailto:info@gojems.org" class="btn-outline-custom">
+            Contact Us
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section-padding" id="contact">
+  <div class="container">
+    <div class="contact-box" data-aos="zoom-in">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-7">
+          <h2>Ready to build something smarter?</h2>
+          <p>
+            Talk to GOJEMS about your website, business system, ERP automation, portal,
+            CRM, Microsoft 365 setup, or custom workflow requirement.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="https://wa.me/2349012312362" target="_blank" class="btn-primary-custom">
+              <i class="fa-brands fa-whatsapp me-2"></i> WhatsApp Us
+            </a>
+            <a href="mailto:info@GOJEMS.org" class="btn-outline-custom">
+              <i class="fa-solid fa-envelope me-2"></i> Email Us
+            </a>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="contact-detail">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong>Email</strong>
+              <span>info@GOJEMS.org</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div>
+              <strong>WhatsApp</strong>
+              <span>+234 901 231 2362</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <i class="fa-solid fa-globe"></i>
+            <div>
+              <strong>Website</strong>
+              <span>gojems.org</span>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <strong>Availability</strong>
+              <span>Daily support access</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#07111F;color:white;padding:70px 0 25px;">
+
+  <div class="container">
+
+    <div class="row g-5">
+
+      <div class="col-lg-4">
+
+        <div class="d-flex align-items-center mb-3">
+          <img src="assets/images/GOJEMS_Digital_Frontiers_Ltd_Logo.png"
+               alt="GOJEMS"
+               style="height:50px;width:auto;margin-right:12px;">
+          <h4 class="mb-0">GOJEMS</h4>
+        </div>
+
+        <p style="color:rgba(255,255,255,.7);line-height:1.8;">
+          Helping organizations work smarter through technology.
+          We design, implement, and support digital solutions that
+          improve efficiency, service delivery, and operational excellence.
+        </p>
+
+      </div>
+
+      <div class="col-lg-2">
+
+        <h5 class="mb-3">Quick Links</h5>
+
+        <ul class="list-unstyled">
+          <li><a href="#top" class="text-decoration-none text-light">Home</a></li>
+          <li><a href="#services" class="text-decoration-none text-light">Services</a></li>
+          <li><a href="#solutions" class="text-decoration-none text-light">Solutions</a></li>
+          <li><a href="#clients" class="text-decoration-none text-light">Clients</a></li>
+          <li><a href="#contact" class="text-decoration-none text-light">Contact</a></li>
+        </ul>
+
+      </div>
+
+      <div class="col-lg-3">
+
+        <h5 class="mb-3">Services</h5>
+
+        <ul class="list-unstyled">
+          <li>Web Development</li>
+          <li>ERP Solutions</li>
+          <li>Microsoft 365</li>
+          <li>Technical Training</li>
+          <li>IT Consulting</li>
+        </ul>
+
+      </div>
+
+      <div class="col-lg-3">
+
+        <h5 class="mb-3">Contact</h5>
+
+        <p>
+          <i class="fa fa-envelope me-2"></i>
+          info@gojems.org
+        </p>
+
+        <p>
+          <i class="fab fa-whatsapp me-2"></i>
+          +234 901 231 2362
+        </p>
+
+        <p>
+          <i class="fa fa-globe me-2"></i>
+          gojems.org
+        </p>
+
+      </div>
+
+    </div>
+
+    <hr style="border-color:rgba(255,255,255,.1);margin:40px 0 20px;">
+
+    <div class="text-center">
+
+      <p style="margin:0;color:rgba(255,255,255,.6);">
+        Copyright &copy;
+        <span id="currentYear"></span>
+        GOJEMS. All Rights Reserved.
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- Bootstrap JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AOS Animation CDN -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+  document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+  AOS.init({
+    duration: 750,
+    once: true,
+    offset: 80
+  });
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const navbar = document.querySelector('.navbar-collapse');
+      if (navbar.classList.contains('show')) {
+        new bootstrap.Collapse(navbar).hide();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
